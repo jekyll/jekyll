@@ -1,9 +1,7 @@
 ---
-title: Default Configuration
+title: Incremental Regeneration
 permalink: "/docs/configuration/incremental-regeneration/"
 ---
-
-## Incremental Regeneration
 <div class="note warning">
   <h5>Incremental regeneration is still an experimental feature</h5>
   <p>
