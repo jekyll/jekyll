@@ -50,6 +50,7 @@ module Jekyll
             headers = [
               "HTTP/1.1 200 OK",
               "Content-Type: application/javascript",
+              "Cache-Control: #{Servlet::DEFAULTS["Cache-Control"]}",
               "Content-Length: #{reload_size}",
               "",
               "",

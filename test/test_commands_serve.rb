@@ -101,6 +101,17 @@ class TestCommandsServe < JekyllUnitTest
       assert_match(%r!LiveReload.on!, content)
     end
 
+    should "set Cache-Control on livereload.js" do
+      opts = serve(@standard_options)
+      res = @client.get(
+        "http://#{opts["host"]}:#{opts["livereload_port"]}/livereload.js"
+      )
+      assert_equal(
+        [Jekyll::Commands::Serve::Servlet::DEFAULTS["Cache-Control"]],
+        res.header["Cache-Control"]
+      )
+    end
+
     should "serve nothing else over HTTP on the default LiveReload port" do
       opts = serve(@standard_options)
       res = @client.get("http://#{opts["host"]}:#{opts["livereload_port"]}/")
