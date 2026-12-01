@@ -1442,6 +1442,14 @@ class TestFilters < JekyllUnitTest
                      @filter.sort([{ "a" => { "b" => 2 } }, { "a" => { "b" => 1 } },
                                    { "a" => { "b" => 3 } },], "a.b")
       end
+      should "treat a missing parent of a subproperty as nil when sorting" do
+        ary = [{ "a" => { "b" => "b" } }, { "c" => 1 }, { "a" => { "b" => "a" } }]
+        assert_equal [{ "c" => 1 }, { "a" => { "b" => "a" } }, { "a" => { "b" => "b" } }],
+                     @filter.sort(ary, "a.b")
+        assert_equal [{ "a" => { "b" => "a" } }, { "a" => { "b" => "b" } }, { "c" => 1 }],
+                     @filter.sort(ary, "a.b", "last")
+        assert_equal [{ "c" => 1 }], @filter.where(ary, "a.b", nil)
+      end
     end
 
     context "to_integer filter" do
