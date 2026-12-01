@@ -439,7 +439,7 @@ module Jekyll
       return liquid_data[property] unless property.include?(".")
 
       property.split(".").reduce(liquid_data) do |data, key|
-        data.respond_to?(:[]) && data[key]
+        data.respond_to?(:[]) ? data[key] : nil
       end
     rescue TypeError => e
       msg = if liquid_data.is_a?(Array)
