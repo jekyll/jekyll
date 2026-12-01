@@ -117,9 +117,8 @@ An overview of what each of these does:
           Your dynamic content, so to speak. The naming convention of these
           files is important, and must follow the format:
           <code>YEAR-MONTH-DAY-title.MARKUP</code>.
-          The <a href="/docs/permalinks/">permalinks</a> can be customized for
-          each post, but the date and markup language are determined solely by
-          the file name.
+          The <a href="/docs/permalinks/">permalinks</a> and <a href="/docs/front-matter/#predefined-variables-for-posts">dates</a> can be customized for
+          each post, but the markup language is determined solely by the file name.
         </p>
       </td>
     </tr>
