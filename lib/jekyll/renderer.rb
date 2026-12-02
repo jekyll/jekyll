@@ -212,6 +212,9 @@ module Jekyll
     def assign_pages!
       payload["page"] = document.to_liquid
       payload["paginator"] = (document.pager.to_liquid if document.respond_to?(:pager))
+
+      # Reset the payload content to ensure it starts fresh for each page.
+      payload["content"] = nil
     end
 
     # Set related posts to payload if document is a post.
