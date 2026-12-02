@@ -141,6 +141,23 @@ An overview of what each of these does:
     </tr>
     <tr>
       <td>
+        <p><code>_plugins</code></p>
+      </td>
+      <td>
+        <p>
+          Custom plugins written in Ruby. Every file in this directory is
+          loaded before your site is generated, letting you extend Jekyll with
+          generators, converters, tags and more without modifying the Jekyll
+          source itself. The directory is not created by <code>jekyll
+          new</code>; add it yourself when you need it. Plugins are disabled
+          in safe mode (for example on GitHub Pages) unless whitelisted in
+          <code>_config.yml</code>. Learn more in the
+          <a href="/docs/plugins/">plugins documentation</a>.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td>
         <p><code>_sass</code></p>
       </td>
       <td>
