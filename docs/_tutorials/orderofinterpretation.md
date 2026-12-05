@@ -12,16 +12,20 @@ If an element isn't converting, you can troubleshoot the problem by analyzing th
 
 ## Order of interpretations
 
-Jekyll converts your site in the following order:
+Jekyll reads the site and makes its variables available before it starts
+rendering. During rendering, each page or document goes through Liquid,
+conversion, and layout in that order, where applicable, before Jekyll renders
+the next one. After rendering, Jekyll writes the files. See the
+[rendering process]({% link _docs/rendering-process.md %}) for more detail.
 
 1. **Site variables**. Jekyll looks across your files and populates [site variables]({% link _docs/variables.md %}), such as `site`, `page`, `post`, and collection objects. (From these objects, Jekyll determines the values for permalinks, tags, categories, and other details.)
 
-2. **Liquid**. Jekyll processes any [Liquid](https://github.com/Shopify/liquid) formatting in pages that contain [front matter]({% link _docs/front-matter.md %}). You can identify Liquid as follows:
+2. **Liquid**. Jekyll processes [Liquid](https://github.com/Shopify/liquid) for the page or document being rendered. For pages, this applies to files that contain [front matter]({% link _docs/front-matter.md %}). You can identify Liquid as follows:
    * **Liquid tags** start with {% raw %}`{%`{% endraw %} and end with a {% raw %}`%}`{% endraw %}. For example: {% raw %}`{% highlight %}`{% endraw %} or {% raw %}`{% seo %}`{% endraw %}. Tags can define blocks or be inline. Block-defining tags will also come with a corresponding end tag &mdash; for example, {% raw %}`{% endhighlight %}`{% endraw %}.
    * **Liquid variables** start and end with double curly braces. For example: {% raw %}`{{ site.myvariable }}`{% endraw %} or {% raw %}`{{ content }}`{% endraw %}.
    * **Liquid filters** start with a pipe character (`|`) and can only be used within **Liquid variables** after the variable string. For example: the `relative_url` filter in {% raw %}`{{ "css/main.css" | relative_url }}`{% endraw %}.
 
-3. **Markdown**. Jekyll converts Markdown to HTML using the Markdown filter specified in your config file. Files must have a Markdown file extension and front matter in order for Jekyll to convert them.
+3. **Markdown**. For a Markdown page or document, Jekyll passes the Liquid output to the Markdown converter and gets HTML back. Files must have a Markdown file extension and front matter in order for Jekyll to convert them.
 
 4. **Layout**. Jekyll pushes content into the layouts specified by the page's front matter (or as specified in the config file). The content from each page gets pushed into the {% raw %}`{{ content }}`{% endraw %} tags within the layouts.
 
