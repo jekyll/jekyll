@@ -94,3 +94,7 @@ In [this guide](https://www.azion.com/en/documentation/products/guides/jekyll-bo
 ## harvis
 
 [harvis](https://harvis.dev) is zero-setup static hosting. Run `npx harvis` in your `_site` folder after `jekyll build` and it uploads the files as-is and prints a live URL — no account, no config. Run it again to update the same site. Free for small sites.
+
+## Weeny Cloud
+
+[Deploy the Jekyll starter on Weeny Cloud](https://weeny.cloud/deploy/jekyll) to build a blog on a Linux VM with Bundler and serve the generated pages over private HTTPS. The starter includes a dated Markdown post and a custom permalink. The [hosting guide](https://weeny.cloud/recipes/jekyll) shows how to edit the source and rebuild.
