@@ -49,6 +49,7 @@ Use a SaaS service as a backend for functionality on your Jekyll site
   - [Kentico Kontent](https://rubygems.org/gems/kontent-jekyll/): A headless CMS with full control over content presentation
 
 ### E-commerce
+  - [AnyCart](https://anycart.co/for/jekyll): Add a shopping cart and Stripe or Square checkout to a Jekyll site with one script tag
   - [MemberSpace](https://www.memberspace.com/integrations/jekyll-membership/): Add memberships and paywall functionality to a Jekyll site
   - [Snipcart](https://snipcart.com/blog/static-site-e-commerce-part-2-integrating-snipcart-with-jekyll): Add a shopping cart to a Jekyll site
 
