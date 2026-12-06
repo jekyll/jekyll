@@ -35,3 +35,7 @@
     - link: /docs/migrations/
     - link: /docs/upgrading/
     - link: /docs/deployment/
+- title: Getting Help
+  docs:
+    - link: /docs/troubleshooting/
+    - link: /docs/support/
