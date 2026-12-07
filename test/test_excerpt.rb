@@ -138,6 +138,42 @@ class TestExcerpt < JekyllUnitTest
         end
       end
 
+      should "render multiline footnotes and keep following link definitions separate" do
+        @post.content = <<~MARKDOWN
+          Summary[^note] with a [link].
+
+          [^note]: First line
+              continued here.
+
+          \tSecond paragraph.
+
+          Omitted body.
+          [link]: https://example.org/
+
+              Unrelated code.
+        MARKDOWN
+
+        output = Excerpt.new(@post).output
+        assert_includes output, "continued here."
+        assert_includes output, "<p>Second paragraph."
+        assert_includes output, '<a href="https://example.org/">link</a>'
+        refute_includes output, "Omitted body."
+        refute_includes output, "Unrelated code."
+      end
+
+      should "only collect footnote continuations for configured Markdown extensions" do
+        site = fixture_site("markdown_ext" => "proof")
+        excerpt_for = lambda do |extension|
+          path = site.in_source_dir("_posts/2024-06-23-footnote.#{extension}")
+          document = Document.new(path, :site => site, :collection => site.posts)
+          document.content = "Summary[^note].\n\n[^note]: First line\n    <span>More</span>"
+          Excerpt.new(document).content
+        end
+
+        refute_includes excerpt_for.call("html"), "<span>More</span>"
+        assert_includes excerpt_for.call("proof"), "<span>More</span>"
+      end
+
       context "with indented link references" do
         setup do
           @post = setup_post("2016-08-16-indented-link-references.markdown")

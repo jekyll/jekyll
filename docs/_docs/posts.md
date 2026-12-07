@@ -206,6 +206,10 @@ Here's another paragraph in the excerpt.
 Out-of-excerpt
 ```
 
+If a Markdown excerpt refers to a footnote defined later in the post, indent
+each continuation line of the definition by four spaces to include it in the
+excerpt.
+
 Here's an example of outputting a list of blog posts with an excerpt:
 
 {% raw %}

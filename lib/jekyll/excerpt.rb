@@ -131,7 +131,16 @@ module Jekyll
     # Returns excerpt String
 
     LIQUID_TAG_REGEX = %r!{%-?\s*(\w+)\s*.*?-?%}!m.freeze
-    MKDWN_LINK_REF_REGEX = %r!^ {0,3}(?:(\[[^\]]+\])(:.+))$!.freeze
+    MKDWN_LINK_REF_REGEX = %r!^ {0,3}(?<label>\[[^\]]+\]):.+$!.freeze
+    MKDWN_MULTILINE_FOOTNOTE = %r!
+      ^[ ]{0,3}(?<label>\[\^\w[\w-]*\]):.*
+      (?:
+        \n(?:[ \t]*\r?\n)*       # Blank lines between paragraphs.
+        (?:[ ]{4}|\t)[ \t]*\S.*  # An explicitly indented, nonblank line.
+      )+
+      \n?                        # Keep the next reference outside this footnote.
+    !x.freeze
+    MKDWN_LINK_OR_FOOTNOTE = Regexp.union(MKDWN_MULTILINE_FOOTNOTE, MKDWN_LINK_REF_REGEX).freeze
 
     def extract_excerpt(doc_content)
       head, _, tail = doc_content.to_s.partition(doc.excerpt_separator)
@@ -165,9 +174,15 @@ module Jekyll
     end
 
     def extract_markdown_link_reference_definitions(head, tail)
+      pattern = MKDWN_LINK_REF_REGEX
+      if head.include?("[^") && site.find_converter_instance(Converters::Markdown).matches(extname)
+        pattern = MKDWN_LINK_OR_FOOTNOTE
+      end
+
       [].tap do |definitions|
-        tail.scan(MKDWN_LINK_REF_REGEX).each do |segments|
-          definitions << segments.join if head.include?(segments[0])
+        tail.scan(pattern) do
+          match = Regexp.last_match
+          definitions << match[0].lstrip if head.include?(match[:label])
         end
       end
     end
