@@ -3,6 +3,7 @@
 require "webrick"
 require "helper"
 require "net/http"
+require "stringio"
 
 class TestCommandsServeServlet < JekyllUnitTest
   def get(path)
@@ -11,6 +12,33 @@ class TestCommandsServeServlet < JekyllUnitTest
       req = Net::HTTP::Get.new(path)
 
       http.request(req) { |response| yield(response) }
+    end
+  end
+
+  context "with live reload enabled" do
+    should "insert the script before the closing body tag when there is no head tag" do
+      processor = Jekyll::Commands::Serve::BodyProcessor.new(
+        StringIO.new("<html><body>Hello</body></html>"),
+        { "livereload_port" => 35_729 }
+      )
+
+      processor.process!
+
+      assert processor.livereload_added
+      assert_operator processor.new_body.index("<script>"), :<, processor.new_body.index("</body>")
+      assert_equal processor.new_body.bytesize, processor.content_length
+      assert processor.processed?
+    end
+
+    should "not treat a header tag as a head tag" do
+      processor = Jekyll::Commands::Serve::BodyProcessor.new(
+        StringIO.new("<html><header>Navigation</header><body>Hello</body></html>"),
+        { "livereload_port" => 35_729 }
+      )
+
+      processor.process!
+
+      assert_operator processor.new_body.index("<script>"), :<, processor.new_body.index("</body>")
     end
   end
 
