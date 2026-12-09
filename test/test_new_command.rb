@@ -44,6 +44,14 @@ class TestNewCommand < JekyllUnitTest
       assert_match(%r!gem "github-pages"!, File.read(gemfile))
     end
 
+    should "not use deprecated platform names in the Gemfile" do
+      capture_output { Jekyll::Commands::New.process(@args, "--skip-bundle") }
+      gemfile_contents = File.read(File.join(@full_path, "Gemfile"))
+
+      refute_match(%r!mingw|mswin!, gemfile_contents)
+      assert_match(%r!gem "wdm", "~> 0.1", :install_if =>!, gemfile_contents)
+    end
+
     should "display a success message" do
       output = capture_output { Jekyll::Commands::New.process(@args) }
       success_message = "New jekyll site installed in #{@full_path.cyan}. "
