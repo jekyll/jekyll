@@ -24,6 +24,30 @@ from this as needed.
   </p>
 </div>
 
+## Multiple Formats
+
+Layouts sharing a basename can generate sibling representations of the same
+page, post, or output collection document. For example, with
+`_layouts/event.html` and `_layouts/event.ical`, a document using `layout: event`
+generates its normal HTML file and a sibling `.ical` file. Each layout receives
+the same converted document body, not the output of the other layout.
+
+The `.html` layout is preferred as the primary layout. The document's existing
+URL, permalink, `output`, and link behavior stay attached to the primary output.
+A pretty URL such as `/meeting/` writes `meeting/index.html` and
+`meeting/index.ical`. An explicit primary destination is never overwritten by
+a secondary format. A single layout, even a non-HTML one, keeps the existing
+single-file behavior.
+
+Each format uses a parent layout with the same extension when available,
+falling back to the primary parent otherwise. Site layouts override theme
+layouts per extension. Secondary destinations participate in cleanup,
+destination-conflict warnings, and missing-output checks for incremental builds.
+Conversion and document lifecycle hooks still run once per document; secondary
+outputs are available in `layout_outputs`, keyed by extension, after rendering.
+The primary `post_render` hook does not automatically rewrite secondary outputs.
+Plugins replacing the renderer's layout collection retain single-output behavior.
+
 ## Usage
 
 The first step is to put the template source code in `default.html`. `content`

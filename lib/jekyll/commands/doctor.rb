@@ -128,8 +128,12 @@ module Jekyll
             site.each_site_file do |thing|
               next if allow_used_permalink?(thing)
 
-              dest_path = thing.destination(site.dest)
-              (result[dest_path] ||= []) << thing.path
+              paths = if thing.respond_to?(:destination_paths)
+                        thing.destination_paths(site.dest)
+                      else
+                        [thing.destination(site.dest)]
+                      end
+              paths.each { |dest_path| (result[dest_path] ||= []) << thing.path }
             end
           end
         end

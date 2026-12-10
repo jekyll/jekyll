@@ -166,21 +166,28 @@ module Jekyll
       document.asset_file? || document.data["regenerate"] ||
         source_modified_or_dest_missing?(
           site.in_source_dir(document.relative_path), document.destination(@site.dest)
-        )
+        ) || layout_output_missing?(document)
     end
 
     def regenerate_document?(document)
       !document.write? || document.data["regenerate"] ||
         source_modified_or_dest_missing?(
           document.path, document.destination(@site.dest)
-        )
+        ) || layout_output_missing?(document)
+    end
+
+    def layout_output_missing?(document)
+      document.destination_paths(@site.dest).any? { |path| !File.exist?(path) }
     end
 
     def existing_file_modified?(path)
       # If one of this file dependencies have been modified,
       # set the regeneration bit for both the dependency and the file to true
       metadata[path]["deps"].each do |dependency|
-        return cache[dependency] = cache[path] = true if modified?(dependency)
+        next unless modified?(dependency)
+
+        metadata[path]["deps"].delete(dependency) unless File.exist?(dependency)
+        return cache[path] = true
       end
 
       if File.exist?(path) && metadata[path]["mtime"].eql?(File.mtime(path))
