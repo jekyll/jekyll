@@ -131,15 +131,16 @@ module Jekyll
     # Returns excerpt String
 
     LIQUID_TAG_REGEX = %r!{%-?\s*(\w+)\s*.*?-?%}!m.freeze
-    MKDWN_LINK_REF_REGEX = %r!^ {0,3}(?<label>\[[^\]]+\]):.+$!.freeze
+    MKDWN_LINK_REF_REGEX = %r!^ {0,3}(?:(\[[^\]]+\])(:.+))$!.freeze
     MKDWN_MULTILINE_FOOTNOTE = %r!
-      ^[ ]{0,3}(?<label>\[\^\w[\w-]*\]):.*
+      ^[ ]{0,3}(\[\^\w[\w-]*\]):.*
       (?:
         \n(?:[ \t]*\r?\n)*       # Blank lines between paragraphs.
         (?:[ ]{4}|\t)[ \t]*\S.*  # An explicitly indented, nonblank line.
       )+
       \n?                        # Keep the next reference outside this footnote.
     !x.freeze
+    # The union captures the footnote label first and the link label second.
     MKDWN_LINK_OR_FOOTNOTE = Regexp.union(MKDWN_MULTILINE_FOOTNOTE, MKDWN_LINK_REF_REGEX).freeze
 
     def extract_excerpt(doc_content)
@@ -182,7 +183,8 @@ module Jekyll
       [].tap do |definitions|
         tail.scan(pattern) do
           match = Regexp.last_match
-          definitions << match[0].lstrip if head.include?(match[:label])
+          label = match[1] || match[2]
+          definitions << match[0].lstrip if head.include?(label)
         end
       end
     end

@@ -161,6 +161,39 @@ class TestExcerpt < JekyllUnitTest
         refute_includes output, "Unrelated code."
       end
 
+      should "keep the label and definition as separate captures for link references" do
+        references = '  [link]: /path "A title"'.scan(Excerpt::MKDWN_LINK_REF_REGEX)
+        assert_equal [["[link]", ': /path "A title"']], references
+      end
+
+      should "include indented footnote paragraphs with CRLF line endings" do
+        @site = fixture_site("excerpt_separator" => "<!--more-->")
+        post = setup_post("2013-07-22-post-excerpt-with-layout.markdown")
+        post.content = "Summary[^note].<!--more-->Omitted body.\r\n\r\n" \
+                       "[^note]: First paragraph.\r\n\r\n\tSecond paragraph.\r\n"
+
+        output = Excerpt.new(post).output
+        assert_includes output, "<p>Second paragraph."
+        refute_includes output, "Omitted body."
+      end
+
+      should "render two referenced footnotes separately" do
+        @post.content = <<~MARKDOWN
+          Summary[^one] and another note[^two].
+
+          [^one]: First note.
+              First continuation.
+
+          [^two]: Second note.
+              Second continuation.
+        MARKDOWN
+
+        notes = nokogiri_fragment(Excerpt.new(@post).output).css(".footnotes li")
+        assert_equal(%w(fn:one fn:two), notes.map { |note| note["id"] })
+        assert_includes notes[0].text, "First continuation."
+        assert_includes notes[1].text, "Second continuation."
+      end
+
       should "only collect footnote continuations for configured Markdown extensions" do
         site = fixture_site("markdown_ext" => "proof")
         excerpt_for = lambda do |extension|
