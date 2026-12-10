@@ -86,6 +86,11 @@ class TestFilters < JekyllUnitTest
     end
 
     context "smartify filter" do
+      should "provide the parser at the path Kramdown requires" do
+        require "kramdown/parser/smarty_pants"
+        assert_equal "…\n", Kramdown::Document.new("...", :input => "SmartyPants").to_html
+      end
+
       should "convert quotes and typographic characters" do
         assert_equal(
           "SmartyPants is *not* Markdown",
