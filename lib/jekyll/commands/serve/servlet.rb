@@ -71,22 +71,35 @@ module Jekyll
             @new_body = @body.lines
           end
 
-          @content_length = 0
           @livereload_added = false
 
           @new_body.each do |line|
-            if !@livereload_added && line["<head"]
+            if !@livereload_added && line.match?(HEAD_TAG_REGEX)
               line.gsub!(HEAD_TAG_REGEX) do |match|
                 %(#{match}#{template.result(binding)})
               end
 
               @livereload_added = true
             end
-
-            @content_length += line.bytesize
-            @processed = true
           end
+
+          unless @livereload_added
+            script = template.result(binding)
+            body_index = @new_body.rindex { |line| line.match?(%r!</body>!i) }
+
+            if body_index
+              @new_body[body_index] = @new_body[body_index].sub(%r!</body>!i) do |match|
+                "#{script}#{match}"
+              end
+            else
+              @new_body << script
+            end
+            @livereload_added = true
+          end
+
           @new_body = @new_body.join
+          @content_length = @new_body.bytesize
+          @processed = true
         end
         # rubocop:enable Metrics/MethodLength
 
