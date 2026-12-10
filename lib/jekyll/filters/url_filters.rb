@@ -65,9 +65,10 @@ module Jekyll
         site_url = site.config["url"]
         return relative_url(input) if site_url.nil? || site_url == ""
 
-        Addressable::URI.parse(
-          site_url.to_s + relative_url(input)
-        ).normalize.to_s
+        path = relative_url(input)
+        prefix = site_url.to_s
+        prefix = prefix.chomp("/") if prefix.end_with?("/") && path.start_with?("/")
+        Addressable::URI.parse(prefix + path).normalize.to_s
       end
 
       def compute_relative_url(input)
