@@ -425,6 +425,16 @@ class TestFilters < JekyllUnitTest
         assert_equal "http://example.com/base/#{page_url}", @filter.absolute_url(page_url)
       end
 
+      should "join a site URL ending in a slash to the page path" do
+        filter = make_filter_mock("url" => "https://example.org/", "baseurl" => "/blog")
+        assert_equal "https://example.org/blog/posts//about/", filter.absolute_url("/posts//about/")
+      end
+
+      should "keep the site URL's trailing slash when there is no path to append" do
+        filter = make_filter_mock("url" => "https://example.org/blog/", "baseurl" => "")
+        assert_equal "https://example.org/blog/", filter.absolute_url("")
+      end
+
       should "ensure the leading slash for the baseurl" do
         page_url = "about/my_favorite_page/"
         filter = make_filter_mock(
