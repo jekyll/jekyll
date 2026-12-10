@@ -30,6 +30,7 @@ See also: [docs/themes](/docs/themes/).
 - [Deploy Jekyll 4 on Netlify](https://www.netlify.com/blog/2020/04/02/a-step-by-step-guide-jekyll-4.0-on-netlify/)
 - [CloudCannon Academy](https://learn.cloudcannon.com/) is a set of resources created by [CloudCannon](https://cloudcannon.com/) to help folks get up and running with Jekyll. They cover all skill levels, and even include some great video tutorials.
 - [Jekyll Cheatsheet](https://learn.cloudcannon.com/jekyll-cheat-sheet/) is a single-page resource for Jekyll filters, variables, and the like.
+- [A multilingual Jekyll site without plugins](https://kokybiskasvetaine.lt/dev/jekyll-multilingual/): language folders, a language switcher and `hreflang` tags in plain Liquid.
 
 ## Integrations
 
