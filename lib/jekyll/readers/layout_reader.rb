@@ -7,19 +7,22 @@ module Jekyll
     def initialize(site)
       @site = site
       @layouts = {}
+      @formats = {}
     end
 
     def read
       layout_entries.each do |layout_file|
-        @layouts[layout_name(layout_file)] = \
-          Layout.new(site, layout_directory, layout_file)
+        register_layout(layout_file, layout_directory)
       end
 
       theme_layout_entries.each do |layout_file|
-        @layouts[layout_name(layout_file)] ||= \
-          Layout.new(site, theme_layout_directory, layout_file)
+        register_layout(layout_file, theme_layout_directory)
       end
 
+      @formats.each do |name, formats|
+        @layouts[name] = formats[".html"] || @layouts[name] if formats.size > 1
+      end
+      site.layout_formats = @formats
       @layouts
     end
 
@@ -32,6 +35,16 @@ module Jekyll
     end
 
     private
+
+    def register_layout(file, directory)
+      name = layout_name(file)
+      extension = File.extname(file)
+      formats = (@formats[name] ||= {})
+      return if formats.key?(extension)
+
+      formats[extension] = Layout.new(site, directory, file)
+      @layouts[name] ||= formats[extension]
+    end
 
     def layout_entries
       entries_in layout_directory

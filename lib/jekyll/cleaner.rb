@@ -57,7 +57,14 @@ module Jekyll
     # Returns a Set with the file paths
     def new_files
       @new_files ||= Set.new.tap do |files|
-        site.each_site_file { |item| files << item.destination(site.dest) }
+        site.each_site_file do |item|
+          paths = if item.respond_to?(:destination_paths)
+                    item.destination_paths(site.dest)
+                  else
+                    [item.destination(site.dest)]
+                  end
+          files.merge(paths)
+        end
       end
     end
 

@@ -68,6 +68,7 @@ module Jekyll
     # Returns String rendered document output
     # rubocop: disable Metrics/AbcSize, Metrics/MethodLength
     def render_document
+      document.layout_outputs = {} if document.respond_to?(:layout_outputs=)
       info = {
         :registers        => { :site => site, :page => payload["page"] },
         :strict_filters   => liquid_options["strict_filters"],
@@ -89,6 +90,7 @@ module Jekyll
       output = document.content
 
       if document.place_in_layout?
+        render_additional_layouts(output, info)
         Jekyll.logger.debug "Rendering Layout:", document.relative_path
         output = place_in_layouts(output, payload, info)
       end
@@ -147,9 +149,9 @@ module Jekyll
     # Render layouts and place document content inside.
     #
     # Returns String rendered content
-    def place_in_layouts(content, payload, info)
+    def place_in_layouts(content, payload, info, format = nil)
       output = content.dup
-      layout = layouts[document.data["layout"].to_s]
+      layout = layout_for(document.data["layout"].to_s, format)
       validate_layout(layout)
 
       used = Set.new([layout])
@@ -161,7 +163,7 @@ module Jekyll
         output = render_layout(output, layout, info)
         add_regenerator_dependencies(layout)
 
-        next unless (layout = site.layouts[layout.data["layout"]])
+        next unless (layout = layout_for(layout.data["layout"], format))
         break if used.include?(layout)
 
         used << layout
@@ -170,6 +172,22 @@ module Jekyll
     end
 
     private
+
+    def layout_for(name, format)
+      return layouts[name] unless format
+
+      site.layout_formats.fetch(name.to_s, {})[format] || layouts[name]
+    end
+
+    def render_additional_layouts(content, info)
+      return unless document.respond_to?(:layout_outputs=)
+
+      return unless layouts.equal?(site.layouts)
+
+      document.additional_layouts.each_key do |extension|
+        document.layout_outputs[extension] = place_in_layouts(content, payload, info, extension)
+      end
+    end
 
     # Checks if the layout specified in the document actually exists
     #
