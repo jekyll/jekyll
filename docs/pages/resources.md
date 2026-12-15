@@ -26,6 +26,7 @@ See also: [docs/themes](/docs/themes/).
 
 - [Community tutorials]({{ '/tutorials/home/' | relative_url }})
 - [Deploy Jekyll 4 on GitHub Pages]({{ '/docs/continuous-integration/github-actions/' | relative_url }})
+- [Build a personal site with Jekyll and GitHub Pages](https://israeldi.github.io/quantlab/web_kit/) walks through publishing a starter site and editing its About page and navigation.
 - [Deploy Jekyll on Vercel](https://github.com/vercel/vercel/tree/master/examples/jekyll)
 - [Deploy Jekyll 4 on Netlify](https://www.netlify.com/blog/2020/04/02/a-step-by-step-guide-jekyll-4.0-on-netlify/)
 - [CloudCannon Academy](https://learn.cloudcannon.com/) is a set of resources created by [CloudCannon](https://cloudcannon.com/) to help folks get up and running with Jekyll. They cover all skill levels, and even include some great video tutorials.
