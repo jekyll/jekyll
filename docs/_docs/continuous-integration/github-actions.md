@@ -128,6 +128,25 @@ site URL.
 When you need to make further **changes** to the site, commit to the default branch and push.
 The workflow will build and deploy your site again.
 
+## Internal links on project sites
+
+GitHub Pages project sites are usually served from a repository path such as `/blog`. The
+[starter-workflows] template passes that path to Jekyll as `baseurl`, but a hard-coded link such as
+`/about.html` still points to the domain root. Use the `relative_url` filter for internal links so
+Jekyll adds the base path when needed:
+
+{% raw %}
+
+```liquid
+<a href="{{ '/about.html' | relative_url }}">About</a>
+```
+
+{% endraw %}
+
+With `baseurl` set to `/blog`, this renders `href="/blog/about.html"`. With an empty `baseurl`,
+it renders `href="/about.html"`. See [GitHub Pages]({{ '/docs/github-pages/' | relative_url }})
+for more examples.
+
 ## External links
 
 - [starter-workflows] is the official repository providing the workflow template used in this guide.
