@@ -47,6 +47,7 @@ Use a SaaS service as a backend for functionality on your Jekyll site
   - [GitCMS](https://gitcms.dev/): Built for markdown-first content sites with a friendly Notion-like interface, a structured editorial publishing workflow, and MCP support which turns ChatGPT/Claude into content agent.
   - [Siteleaf](https://www.siteleaf.com/): Built for developers, Loved by everyone
   - [Kentico Kontent](https://rubygems.org/gems/kontent-jekyll/): A headless CMS with full control over content presentation
+  - [specgit](https://specgit.com/edit-your-site): Edit your site's Markdown posts and pages in a visual editor, preview changes, and publish through a reviewed GitHub pull request
 
 ### E-commerce
   - [MemberSpace](https://www.memberspace.com/integrations/jekyll-membership/): Add memberships and paywall functionality to a Jekyll site
