@@ -30,6 +30,12 @@ Sites on GitHub Pages are powered by Jekyll behind the scenes, so if you’re lo
 
 [GitLab Pages](https://about.gitlab.com/stages-devops-lifecycle/pages/) offers free hosting with custom domains. [Get started with Jekyll](https://docs.gitlab.com/ee/user/project/pages/getting_started/pages_from_scratch.html) and a fully customizable pipeline.
 
+## Gregale
+
+The [Jekyll deployment guide for Gregale](https://gregale.dev/articles/deploy-jekyll-on-gregale)
+shows how to build a site in a Docker image and serve `_site` with Caddy.
+It includes checks for pretty permalink redirects and a custom 404 page.
+
 ## KeyCDN
 
 [KeyCDN](https://www.keycdn.com) accelerates Jekyll-powered websites with a wide range of other features such as real time image processing including WebP transformation.  
