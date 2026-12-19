@@ -57,8 +57,14 @@ module Jekyll
 
       private
 
+      def url_for_input(input)
+        return input.destination_url if input.is_a?(StaticFile)
+
+        input.respond_to?(:url) ? input.url : input
+      end
+
       def compute_absolute_url(input)
-        input = input.url if input.respond_to?(:url)
+        input = url_for_input(input)
         return input if Addressable::URI.parse(input.to_s).absolute?
 
         site = @context.registers[:site]
@@ -71,7 +77,7 @@ module Jekyll
       end
 
       def compute_relative_url(input)
-        input = input.url if input.respond_to?(:url)
+        input = url_for_input(input)
         return input if Addressable::URI.parse(input.to_s).absolute?
 
         parts = [sanitized_baseurl, input]

@@ -56,7 +56,16 @@ module Jekyll
     # Returns destination file path.
     def destination(dest)
       @destination ||= {}
-      @destination[dest] ||= @site.in_dest_dir(dest, Jekyll::URL.unescape_path(url))
+      @destination[dest] ||= @site.in_dest_dir(dest, Jekyll::URL.unescape_path(destination_url))
+    end
+
+    # Ordinary static files use a literal path. Collection permalinks and
+    # plugin-provided URLs may already contain percent escapes.
+    def destination_url
+      path = url
+      return path if @collection || path != relative_path || !path.include?("%")
+
+      path.gsub("%", "%25")
     end
 
     def destination_rel_dir
