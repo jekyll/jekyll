@@ -414,6 +414,12 @@ class TestFilters < JekyllUnitTest
       )
     end
 
+    should "link to the literal name of a static file with percent escapes" do
+      file = StaticFile.new(@filter.site, "root", "assets", "summer%20book.json")
+      assert_equal "/base/assets/summer%2520book.json", @filter.relative_url(file)
+      assert_equal "http://example.com/base/assets/summer%2520book.json", @filter.absolute_url(file)
+    end
+
     context "absolute_url filter" do
       should "produce an absolute URL from a page URL" do
         page_url = "/about/my_favorite_page/"

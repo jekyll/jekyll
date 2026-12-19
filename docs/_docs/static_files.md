@@ -5,6 +5,10 @@ permalink: /docs/static-files/
 A static file is a file that does not contain any front matter. These
 include images, PDFs, and other un-rendered content.
 
+Outside collections, Jekyll treats percent sequences in ordinary static filenames literally.
+For example, `assets/summer%20book.json` and `assets/summer book.json`
+remain two separate files in the built site.
+
 They're accessible in Liquid via `site.static_files` and contain the
 following metadata:
 

@@ -70,6 +70,34 @@ class TestStaticFile < JekyllUnitTest
       assert_equal "dir/subdir", static_file.destination_rel_dir
     end
 
+    should "preserve literal percent escapes in static file destinations" do
+      file = setup_static_file("root", "assets", "summer%20book.json")
+      assert_equal "assets/summer%20book.json", file.url
+      assert_equal dest_dir("assets", "summer%20book.json"), file.destination(dest_dir)
+    end
+
+    should "match defaults against the literal filename before escaping" do
+      defaults = [{
+        "scope"  => { "path" => "assets/summer%20book.json" },
+        "values" => { "published" => false },
+      }]
+      file = setup_static_file_with_defaults("root", "assets", "summer%20book.json", defaults)
+      refute file.write?
+    end
+
+    should "respect an escaped URL supplied by a plugin" do
+      file = setup_static_file("root", "assets", "book.json")
+      allow(file).to receive(:url).and_return("/downloads/summer%20book.json")
+      assert_equal dest_dir("downloads", "summer book.json"), file.destination(dest_dir)
+    end
+
+    should "decode a collection permalink exactly once" do
+      file = setup_static_file_with_collection(
+        "root", "_foo/assets", "summer book%20cover.json", "output" => true
+      )
+      assert_equal dest_dir("foo", "assets", "summer book%20cover.json"), file.destination(dest_dir)
+    end
+
     should "have a destination relative directory with a collection" do
       static_file = setup_static_file_with_collection(
         "root",
