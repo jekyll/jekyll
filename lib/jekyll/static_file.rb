@@ -63,6 +63,7 @@ module Jekyll
     # plugin-provided URLs may already contain percent escapes.
     def destination_url
       path = url
+      # A URL that differs from relative_path may have been remapped by a plugin.
       return path if @collection || path != relative_path || !path.include?("%")
 
       path.gsub("%", "%25")
