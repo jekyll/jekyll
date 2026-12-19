@@ -1,5 +1,9 @@
 ## HEAD
 
+### Minor Enhancements
+
+  * Support local themes in a `_themes` folder (#6199)
+
 ### Bug Fixes
 
   * Avoid caching resource when called via `include_relative` tag (#9784)
@@ -4192,3 +4196,4 @@
 ## 0.0.0 / 2008-10-19
 
   * Birthday!
+### 
