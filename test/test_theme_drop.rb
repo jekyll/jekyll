@@ -48,4 +48,18 @@ class TestThemeDrop < JekyllUnitTest
       end
     end
   end
+
+  context "a local theme drop" do
+    setup do
+      @drop = Drops::ThemeDrop.new(Theme.new("my-theme", theme_dir))
+    end
+
+    should "export empty gem metadata instead of raising" do
+      assert_equal "", @drop["authors"]
+      assert_equal "", @drop["version"]
+      assert_equal "", @drop["description"]
+      assert_equal({}, @drop["metadata"])
+      assert_equal [], @drop["dependencies"]
+    end
+  end
 end
