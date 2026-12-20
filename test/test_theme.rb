@@ -58,6 +58,28 @@ class TestTheme < JekyllUnitTest
     end
   end
 
+  context "a local theme" do
+    setup do
+      @local_theme = Theme.new("my-theme", theme_dir)
+    end
+
+    should "be local" do
+      assert @local_theme.local?
+      refute @theme.local?
+    end
+
+    should "use the given directory as its root without a gem" do
+      assert_equal theme_dir, @local_theme.root
+      assert_equal theme_dir("_layouts"), @local_theme.layouts_path
+      assert_equal theme_dir("_includes"), @local_theme.includes_path
+    end
+
+    should "have no gem version or runtime dependencies" do
+      assert_nil @local_theme.version
+      assert_equal [], @local_theme.runtime_dependencies
+    end
+  end
+
   context "invalid theme" do
     context "initializing" do
       setup do

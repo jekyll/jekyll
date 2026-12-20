@@ -2,24 +2,33 @@
 
 module Jekyll
   class Theme
-    extend Forwardable
-    attr_reader   :name
+    attr_reader :name
 
-    def_delegator :gemspec, :version, :version
-
-    def initialize(name)
+    # A theme is normally provided by a gem. When +local_path+ is given, the
+    # theme instead lives in that directory (e.g. `_themes/<name>` inside the
+    # site source, possibly a git submodule) and no gem is required.
+    def initialize(name, local_path = nil)
       @name = name.downcase.strip
+      @local_path = local_path
       Jekyll.logger.debug "Theme:", name
       Jekyll.logger.debug "Theme source:", root
+    end
+
+    def local?
+      !@local_path.nil?
+    end
+
+    def version
+      gemspec&.version
     end
 
     def root
       # Must use File.realpath to resolve symlinks created by rbenv
       # Otherwise, Jekyll.sanitized path with prepend the unresolved root
-      @root ||= File.realpath(gemspec.full_gem_path)
+      @root ||= File.realpath(local? ? @local_path : gemspec.full_gem_path)
     rescue Errno::ENOENT, Errno::EACCES, Errno::ELOOP
-      raise "Path #{gemspec.full_gem_path} does not exist, is not accessible or includes " \
-            "a symbolic link loop"
+      raise "Path #{local? ? @local_path : gemspec.full_gem_path} does not exist, " \
+            "is not accessible or includes a symbolic link loop"
     end
 
     # The name of theme directory
@@ -48,6 +57,8 @@ module Jekyll
     end
 
     def runtime_dependencies
+      return [] if local?
+
       gemspec.runtime_dependencies
     end
 
@@ -81,6 +92,8 @@ module Jekyll
     end
 
     def gemspec
+      return nil if local?
+
       @gemspec ||= Gem::Specification.find_by_name(name)
     rescue Gem::LoadError
       raise Jekyll::Errors::MissingDependencyException,

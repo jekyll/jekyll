@@ -171,6 +171,24 @@ When using the data feature ask yourself, is the key that you introduce somethin
 
 Bundling data that modifies the behavior of a theme is considered an **anti-pattern** whose use is strongly discouraged. It is solely up to the author of the theme to ensure that every provided data can be easily overridden by the consumer of the theme if they desire to.
 
+## Local themes in a `_themes` folder
+
+A theme does not have to be installed as a gem. Place the theme in a
+`_themes/<name>` directory inside your site source -- for example as a
+[git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) -- and
+select it by name as usual:
+
+```yaml
+theme: my-theme
+```
+
+Jekyll then reads the theme's `_layouts`, `_includes`, `_sass`, `_data`,
+`assets` and `_config.yml` from `_themes/my-theme`, and your own site files
+still override the theme's files. If a gem with the same name is also
+installed, the local `_themes` directory takes precedence. Because a local
+theme has no gemspec, it cannot declare runtime plugin dependencies; add any
+plugins it needs to your site's own configuration instead.
+
 ## Converting gem-based themes to regular themes
 
 Suppose you want to get rid of the gem-based theme and convert it to a regular theme, where all files are present in your Jekyll site directory, with nothing stored in the theme gem.

@@ -532,12 +532,27 @@ module Jekyll
 
       self.theme =
         if config["theme"].is_a?(String)
-          Jekyll::Theme.new(config["theme"])
+          Jekyll::Theme.new(config["theme"], local_theme_path(config["theme"]))
         else
           Jekyll.logger.warn "Theme:", "value of 'theme' in config should be String to use " \
                                        "gem-based themes, but got #{config["theme"].class}"
           nil
         end
+    end
+
+    # A theme may live in a `_themes/<name>` directory inside the site source
+    # (for example as a git submodule) instead of being installed as a gem.
+    # When such a directory exists it takes precedence over a gem of the same
+    # name, mirroring how site files override theme files. Returns nil when
+    # there is no local theme directory, leaving gem-based lookup unchanged.
+    def local_theme_path(theme_name)
+      name = theme_name.downcase.strip
+      # Only a plain directory name may be resolved under `_themes`; reject
+      # anything that could traverse outside it.
+      return nil if name.empty? || name != File.basename(name) || name.start_with?(".")
+
+      path = in_source_dir("_themes", name)
+      path if File.directory?(path)
     end
 
     def configure_include_paths

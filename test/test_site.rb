@@ -69,6 +69,7 @@ class TestSite < JekyllUnitTest
       assert_equal [source_dir("_includes"), theme_dir("_includes")],
                    site.includes_load_paths
 
+      allow(File).to receive(:directory?).and_call_original
       allow(File).to receive(:directory?).with(theme_dir("_sass")).and_return(true)
       allow(File).to receive(:directory?).with(theme_dir("_layouts")).and_return(true)
       allow(File).to receive(:directory?).with(theme_dir("_includes")).and_return(false)
@@ -637,6 +638,38 @@ class TestSite < JekyllUnitTest
         site = fixture_site("theme" => "test-theme")
         assert_instance_of Jekyll::Theme, site.theme
         assert_equal "test-theme", site.theme.name
+      end
+
+      should "use a local _themes directory when one exists" do
+        Dir.mktmpdir do |dir|
+          FileUtils.mkdir_p(File.join(dir, "_themes", "my-theme", "_layouts"))
+          config = site_configuration("theme" => "my-theme")
+          config["source"] = dir
+          site = Site.new(config)
+          assert site.theme.local?
+          assert_equal File.realpath(File.join(dir, "_themes", "my-theme")), site.theme.root
+        end
+      end
+
+      should "prefer a local _themes directory over a gem of the same name" do
+        Dir.mktmpdir do |dir|
+          FileUtils.mkdir_p(File.join(dir, "_themes", "test-theme"))
+          config = site_configuration("theme" => "test-theme")
+          config["source"] = dir
+          site = Site.new(config)
+          assert site.theme.local?
+        end
+      end
+
+      should "not resolve theme names that traverse outside _themes" do
+        Dir.mktmpdir do |dir|
+          FileUtils.mkdir_p(File.join(dir, "_themes"))
+          config = site_configuration("theme" => "../test-theme")
+          config["source"] = dir
+          assert_raises Jekyll::Errors::MissingDependencyException do
+            Site.new(config)
+          end
+        end
       end
     end
 
