@@ -153,6 +153,25 @@ script/cucumber features/blah.feature
 Both `script/test` and `script/cucumber` can be run without arguments to
 run its entire respective suite.
 
+### Local dependencies and common issues
+
+To run the tests locally, you need:
+
+- Ruby 2.7.0 or newer (see `jekyll.gemspec`)
+- Bundler
+- Git
+
+Run `script/bootstrap` with the Ruby version you plan to use for testing. If you switch
+Ruby versions with a version manager, run `script/bootstrap` again before running tests.
+
+If tests still fail, check these common issues:
+
+- **Running tests from a Windows drive in WSL.** Clone Jekyll into the WSL filesystem,
+  for example `~/jekyll`, instead of a Windows drive mounted under `/mnt/c`. Tests can
+  fail when the repository is on a mounted Windows filesystem.
+- **Missing gems.** Run `bundle check` to list missing gems, then run `script/bootstrap`
+  to install them.
+
 ## Visual Studio Code Development Container
 
 If you've got [Visual Studio Code](https://code.visualstudio.com/) with the [Remote Development Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack) installed then simply opening this repository in Visual Studio Code and following the prompts to "Re-open In A Development Container" will get you setup and ready to go with a fresh environment with all the requirements installed.
