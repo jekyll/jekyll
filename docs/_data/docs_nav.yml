@@ -9,6 +9,7 @@
   docs:
     - link: /docs/usage/
     - link: /docs/configuration/
+    - link: /docs/configuration/environments/
     - link: /docs/rendering-process/
 - title: Content
   docs:
