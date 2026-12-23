@@ -26,6 +26,15 @@ following metadata:
       </p></td>
     </tr>
     <tr>
+      <td><p><code>file.url</code></p></td>
+      <td><p>
+
+        The URL to the file, e.g. <code>/assets/img/image.jpg</code>. For files in a
+        collection, this follows the collection's URL template.
+
+      </p></td>
+    </tr>
+    <tr>
       <td><p><code>file.modified_time</code></p></td>
       <td><p>
 
