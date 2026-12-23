@@ -4,6 +4,12 @@ permalink: /docs/deployment/third-party/
 ---
 
 
+## ArabyHost
+
+[ArabyHost](https://arabyhost.com/en/) is shared cPanel hosting, with free SSL and Arabic and English support. A [GitHub Action](https://github.com/arabyhost/cpanel-deploy) builds the site on every push and uploads `_site` with a cPanel API token, so it needs neither SSH nor FTP, and it works with any other cPanel host too.
+
+Read [this guide](https://arabyhost.com/en/guides/deploy-jekyll-cpanel/) to deploy a Jekyll site, keep its `.htaccess` in the build and publish posts on their date.
+
 ## AWS Amplify
 
 The [AWS Amplify Console](https://console.amplify.aws) provides continuous deployment and hosting for modern web apps (single page apps and static site generators). Continuous deployment allows developers to deploy updates to their web app on every code commit to their Git repository. Hosting includes features such as globally available CDNs, 1-click custom domain setup + HTTPS, feature branch deployments, redirects, trailing slashes, and password protection.
