@@ -67,6 +67,7 @@ Use a SaaS service as a backend for functionality on your Jekyll site
   - [Form.taxi](https://form.taxi/en/backend)
   - [Simple Form](https://getsimpleform.com/)
   - [SmartForms](https://smartforms.dev/)
+  - [splitforms](https://splitforms.com/forms/jekyll?ref=jekyll)
   - [Typeform](https://www.typeform.com/templates/c/forms/)
 
 ### Search
