@@ -97,7 +97,8 @@ module Jekyll
         Jekyll.logger.error "", dashes
         Jekyll.logger.error "Jekyll #{Jekyll::VERSION} ", msg
         Jekyll.logger.error "", " for any additional information or backtrace. "
-        Jekyll.logger.abort_with "", dashes
+        Jekyll.logger.error "", dashes
+        exit 1
       end
       # rubocop: enable Lint/RescueException
     end
