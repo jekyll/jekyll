@@ -53,7 +53,19 @@ module Jekyll
 
     def included?(entry)
       glob_include?(site.include, entry) ||
-        glob_include?(site.include, File.basename(entry))
+        glob_include?(site.include, relative_to_source(entry)) ||
+        glob_include?(site.include, File.basename(entry)) ||
+        included_directory?(entry)
+    end
+
+    def included_directory?(entry)
+      entry_with_source = PathManager.join(site.source, relative_to_source(entry))
+      return false unless File.directory?(entry_with_source)
+
+      site.include.any? do |pattern|
+        pattern.is_a?(String) &&
+          PathManager.join(site.source, pattern).start_with?("#{entry_with_source}/")
+      end
     end
 
     def special?(entry)

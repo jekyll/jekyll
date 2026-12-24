@@ -74,6 +74,21 @@ class TestEntryFilter < JekyllUnitTest
       assert_equal %w(README .htaccess), filtered_entries
     end
 
+    should "include an included directory inside an excluded directory" do
+      dir = temp_dir("entry-filter-include")
+      FileUtils.rm_rf(dir)
+      FileUtils.mkdir_p(File.join(dir, "excluded", "included"))
+      config = {"source" => dir, "destination" => File.join(dir, "_site"), "quiet" => true}
+      site = Jekyll::Site.new(Jekyll.configuration(config))
+      site.exclude = %w(excluded)
+      site.include = %w(excluded/included)
+      entries = %w(excluded excluded/included excluded/included/file.txt excluded/other.txt)
+      assert_equal %w(excluded excluded/included excluded/included/file.txt),
+                   EntryFilter.new(site).filter(entries)
+    ensure
+      FileUtils.rm_rf(dir) if dir
+    end
+
     should "keep safe symlink entries when safe mode enabled" do
       allow(File).to receive(:symlink?).with("symlink.js").and_return(true)
       files = %w(symlink.js)
