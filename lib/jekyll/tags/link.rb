@@ -5,6 +5,8 @@ module Jekyll
     class Link < Liquid::Tag
       include Jekyll::Filters::URLFilters
 
+      ABSOLUTE_URL_PATTERN = %r!\A[a-z][a-z0-9+\-.]*://!i.freeze
+
       class << self
         def tag_name
           name.split("::").last.downcase
@@ -21,6 +23,8 @@ module Jekyll
         @context = context
         site = context.registers[:site]
         relative_path = Liquid::Template.parse(@relative_path).render(context)
+        return relative_path.strip if ABSOLUTE_URL_PATTERN.match?(relative_path.strip)
+
         relative_path_with_leading_slash = PathManager.join("", relative_path)
 
         site.each_site_file do |item|

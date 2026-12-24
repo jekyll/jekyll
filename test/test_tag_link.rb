@@ -102,6 +102,30 @@ class TestTagLink < TagUnitTest
     end
   end
 
+  context "simple page with absolute URL linking" do
+    setup do
+      content = <<~CONTENT
+        ---
+        title: absolute linking
+        ---
+
+        {% link https://example.com/contacts.html %}
+        {% assign external_url = 'https://example.com/info.html' %}
+        {% link {{ external_url }} %}
+      CONTENT
+      render_content(content, "read_all" => true)
+    end
+
+    should "not cause an error" do
+      refute_match(%r!markdown-html-error!, @result)
+    end
+
+    should "return the absolute URLs unchanged" do
+      assert_match(%r!https://example\.com/contacts\.html!, @result)
+      assert_match(%r!https://example\.com/info\.html!, @result)
+    end
+  end
+
   context "simple page with linking" do
     setup do
       content = <<~CONTENT
