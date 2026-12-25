@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require "base64"
+require "digest/sha1"
 require "webrick"
 require "mercenary"
 require "helper"
 require "httpclient"
 require "openssl"
+require "socket"
 require "tmpdir"
 
 class TestCommandsServe < JekyllUnitTest
@@ -43,7 +46,6 @@ class TestCommandsServe < JekyllUnitTest
 
   context "using LiveReload" do
     setup do
-      skip_if_windows "EventMachine support on Windows is limited"
       skip("Refinements are not fully supported in JRuby") if jruby?
 
       @temp_dir = Dir.mktmpdir("jekyll_livereload_test")
@@ -131,6 +133,53 @@ class TestCommandsServe < JekyllUnitTest
       assert_match(%r!&amp;mindelay=3!, content)
       assert_match(%r!&amp;maxdelay=1066!, content)
     end
+
+    should "complete a WebSocket handshake and send LiveReload hello and reload messages" do
+      opts = serve(@standard_options)
+      ws = TCPSocket.new(opts["host"], opts["livereload_port"])
+      key = Base64.strict_encode64("jekyll-test-key!")
+      ws.write(
+        "GET /livereload HTTP/1.1\r\n" \
+        "Host: #{opts["host"]}\r\n" \
+        "Upgrade: websocket\r\n" \
+        "Connection: Upgrade\r\n" \
+        "Sec-WebSocket-Key: #{key}\r\n" \
+        "Sec-WebSocket-Version: 13\r\n\r\n"
+      )
+
+      response = +""
+      while (line = ws.gets)
+        response << line
+        break if line == "\r\n"
+      end
+
+      expected_accept = Base64.strict_encode64(
+        Digest::SHA1.digest("#{key}258EAFA5-E914-47DA-95CA-C5AB0DC85B11")
+      )
+      assert_match(%r!HTTP/1\.1 101 Switching Protocols!, response)
+      assert_includes(response, "Sec-WebSocket-Accept: #{expected_accept}")
+
+      hello = JSON.parse(read_ws_text_frame(ws))
+      assert_equal("hello", hello["command"])
+      assert_equal("jekyll", hello["serverName"])
+
+      page = instance_double(Jekyll::Page, :url => "/hello.html")
+      Jekyll::Commands::Serve.instance_variable_get(:@reload_reactor).reload([page])
+
+      reload_msg = JSON.parse(read_ws_text_frame(ws))
+      assert_equal("reload", reload_msg["command"])
+      assert_equal("/hello.html", reload_msg["path"])
+      assert(reload_msg["liveCSS"])
+    ensure
+      ws&.close
+    end
+  end
+
+  def read_ws_text_frame(socket)
+    first_two = socket.read(2)
+    length = first_two.getbyte(1) & 0x7F
+    length = socket.read(2).unpack1("n") if length == 126
+    socket.read(length)
   end
 
   context "with a program" do

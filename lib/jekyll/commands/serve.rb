@@ -329,7 +329,7 @@ module Jekyll
           unless detached
             proc do
               mutex.synchronize do
-                # Block until EventMachine reactor starts
+                # Block until LiveReload reactor starts
                 @reload_reactor&.started_event&.wait
                 @running = true
                 Jekyll.logger.info("Server running...", "press ctrl-c to stop.")
