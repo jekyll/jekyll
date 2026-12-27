@@ -4,6 +4,10 @@
     - link: /docs/installation/
     - link: /docs/ruby-101/
     - link: /docs/community/
+    - link: /docs/conduct/
+    - link: /docs/contributing/
+    - link: /docs/security/
+    - link: /docs/support/
     - link: /docs/step-by-step/01-setup/
 - title: Build
   docs:
