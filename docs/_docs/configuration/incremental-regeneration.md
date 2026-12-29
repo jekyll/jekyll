@@ -19,12 +19,13 @@ and pages that were updated since the previous build. It does this by keeping
 track of both file modification times and inter-document dependencies in the
 `.jekyll-metadata` file.
 
-Under the current implementation, incremental regeneration will only generate a
-document or page if either it, or one of its dependencies, is modified. Currently,
-the only types of dependencies tracked are includes (using the
-{% raw %}`{% include %}`{% endraw %} tag) and layouts. This means that plain
-references to other documents (for example, the common case of iterating over
-`site.posts` in a post listings page) will not be detected as a dependency.
+Jekyll tracks layouts, includes (using the {% raw %}`{% include %}`{% endraw %}
+tag), and access to `site.data`. Adding, editing, or deleting a data file
+regenerates pages and documents that read `site.data`, even if they only use
+another data file. This also applies when a layout or include reads the data.
+
+Plain references to other documents, such as iterating over `site.posts` on
+a post listing page, are not tracked as dependencies.
 
 To remedy some of these shortfalls, putting `regenerate: true` in the front-matter
 of a document will force Jekyll to regenerate it regardless of whether it has been

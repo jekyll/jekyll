@@ -56,6 +56,7 @@ module Jekyll
     # Returns the contents of the data file.
     def read_data_file(path)
       Jekyll.logger.debug "Reading:", path.sub(@source_dir, "")
+      site.regenerator.track_data_file(path)
 
       case File.extname(path).downcase
       when ".csv"

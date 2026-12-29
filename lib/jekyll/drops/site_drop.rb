@@ -7,7 +7,6 @@ module Jekyll
 
       mutable false
 
-      delegate_method_as :site_data, :data
       delegate_methods :time, :pages, :static_files, :tags, :categories
 
       private delegate_method_as :config, :fallback_data
@@ -26,6 +25,11 @@ module Jekyll
 
       def posts
         @site_posts ||= @obj.posts.docs.sort { |a, b| b <=> a }
+      end
+
+      def data
+        @obj.regenerator.add_data_dependency(@current_document) if @current_document
+        @obj.site_data
       end
 
       def html_pages

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "digest"
+
 module Jekyll
   class Regenerator
     attr_reader :site, :metadata, :cache
@@ -67,6 +69,29 @@ module Jekyll
     # Returns nothing
     def clear_cache
       @cache = {}
+      @data_files = {}
+      @data_digest = nil
+    end
+
+    # Record both site and theme files, including files added since the last build.
+    def track_data_file(path)
+      return if disabled?
+
+      @data_files[path] = File.mtime(path)
+      @data_digest = nil
+    end
+
+    # Keep the original data objects intact and track site.data as a whole.
+    def add_data_dependency(document)
+      return if disabled?
+
+      path = case document
+             when Page
+               site.in_source_dir(document.relative_path)
+             when Document
+               document.path
+             end
+      metadata[path]["data"] = data_digest if metadata[path]
     end
 
     # Checks if the source has been modified or the
@@ -176,14 +201,25 @@ module Jekyll
         )
     end
 
+    def data_digest
+      @data_digest ||= Digest::SHA2.hexdigest(Marshal.dump(@data_files))
+    end
+
+    def data_modified?(entry)
+      entry["data"] && entry["data"] != data_digest
+    end
+
     def existing_file_modified?(path)
+      entry = metadata[path]
+      return add(path) if data_modified?(entry)
+
       # If one of this file dependencies have been modified,
       # set the regeneration bit for both the dependency and the file to true
-      metadata[path]["deps"].each do |dependency|
+      entry["deps"].each do |dependency|
         return cache[dependency] = cache[path] = true if modified?(dependency)
       end
 
-      if File.exist?(path) && metadata[path]["mtime"].eql?(File.mtime(path))
+      if File.exist?(path) && entry["mtime"].eql?(File.mtime(path))
         # If this file has not been modified, set the regeneration bit to false
         cache[path] = false
       else
