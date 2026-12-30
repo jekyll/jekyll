@@ -63,6 +63,7 @@ Use a SaaS service as a backend for functionality on your Jekyll site
   - [FormKeep](https://formkeep.com/guides/contact-form-jekyll?utm_source=github&utm_medium=jekyll-docs&utm_campaign=contact-form-jekyll)
   - [Formspark](https://formspark.io/)
   - [Formspree (open source)](https://formspree.io/)
+  - [Formward](https://formward.eu/guides/jekyll)
   - [formX](https://formx.stream)
   - [Form.taxi](https://form.taxi/en/backend)
   - [Simple Form](https://getsimpleform.com/)

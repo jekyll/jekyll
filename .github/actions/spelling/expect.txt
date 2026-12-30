@@ -128,6 +128,7 @@ formingo
 formkeep
 formspark
 formspree
+formward
 formx
 freenode
 fsnotify
