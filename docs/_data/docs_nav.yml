@@ -35,3 +35,10 @@
     - link: /docs/migrations/
     - link: /docs/upgrading/
     - link: /docs/deployment/
+    - link: /tutorials/home/
+- title: Project
+  docs:
+    - link: /philosophy/
+    - link: /docs/security/
+    - link: /docs/contributing/
+    - link: /docs/conduct/
