@@ -5,6 +5,12 @@
       <ul>
         {%- for item in section.docs -%}
           {%- assign item_page = site.docs | where: "url", item.link | first -%}
+          {%- unless item_page -%}
+            {%- assign item_page = site.tutorials | where: "url", item.link | first -%}
+          {%- endunless -%}
+          {%- unless item_page -%}
+            {%- assign item_page = site.pages | where: "url", item.link | first -%}
+          {%- endunless -%}
           {%- capture item_html -%}
             <a href="{{ item_page.url | relative_url }}">
               {{ item_page.menu_name | default: item_page.title }}
