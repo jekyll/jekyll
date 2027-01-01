@@ -193,3 +193,4 @@ require_all "jekyll/generators"
 require_all "jekyll/tags"
 
 require "jekyll-sass-converter"
+require "jekyll/theme_sass_load_paths"
